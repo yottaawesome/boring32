@@ -7,6 +7,7 @@ import :Raii;
 
 namespace Boring32::Async
 {
+	[[nodiscard]]
     auto ReadFromPipe(Win32::HANDLE childStdOutRd) -> std::string
     {
 		if (not childStdOutRd)
@@ -60,6 +61,7 @@ namespace Boring32::Async
         return piProcInfo;
     }
 
+    [[nodiscard]]
     auto ParseWMICGetBios(const std::string& cmdOutput) -> std::string
     {
         auto tokens = std::vector<std::string>{ Strings::TokeniseString(cmdOutput, "\r\r\n") };

@@ -112,11 +112,13 @@ export namespace Boring32::Async
 				throw Error::Boring32Error{ "The wait was abandoned" };
 		}
 
+		[[nodiscard]]
 		auto WaitOnEvent(Win32::DWORD millis, bool interruptible) const -> bool
 		{
 			return WaitOnEvent(std::chrono::milliseconds(millis), interruptible);
 		}
 
+		[[nodiscard]]
 		auto WaitOnEvent(Concepts::Duration auto&& time, bool alertable) const -> bool
 		{
 			using std::chrono::duration_cast;
@@ -125,7 +127,7 @@ export namespace Boring32::Async
 			if (not m_event)
 				throw Error::Boring32Error{ "No Event to wait on" };
 
-			unsigned long millis = static_cast<unsigned long>(duration_cast<milliseconds>(time).count());
+			auto millis = static_cast<unsigned long>(duration_cast<milliseconds>(time).count());
 			switch (Win32::WaitResult status = static_cast<Win32::WaitResult>(Win32::WaitForSingleObjectEx(m_event.GetHandle(), millis, alertable)))
 			{
 				case Win32::WaitResult::Success: 
@@ -140,6 +142,7 @@ export namespace Boring32::Async
 			return false;
 		}
 
+		[[nodiscard]]
 		auto TryWaitOnEvent(
 			Concepts::Duration auto&& time, 
 			bool alertable 
@@ -155,11 +158,13 @@ export namespace Boring32::Async
 			return false;
 		}
 
+		[[nodiscard]]
 		constexpr auto Detach() noexcept -> Win32::HANDLE
 		{
 			return m_event.Detach();
 		}
 
+		[[nodiscard]]
 		constexpr auto GetHandle() const noexcept -> Win32::HANDLE
 		{
 			return m_event.GetHandle();
@@ -170,16 +175,19 @@ export namespace Boring32::Async
 			m_event = nullptr;
 		}
 
+		[[nodiscard]]
 		constexpr auto GetName() const noexcept -> std::optional<std::wstring>
 		{
 			return m_name.has_value() ? m_name : std::nullopt;
 		}
 
+		[[nodiscard]]
 		constexpr auto IsManualReset() const noexcept -> bool
 		{
 			return VIsManualReset;
 		}
 
+		[[nodiscard]]
 		auto IsSignalled() const -> bool
 		{
 			return WaitOnEvent(std::chrono::milliseconds{ 0 }, false);

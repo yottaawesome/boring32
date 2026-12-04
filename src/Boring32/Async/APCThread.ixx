@@ -71,11 +71,13 @@ export namespace Boring32::Async
 			return m_thread.Join(joinTime);
 		}
 
+		[[nodiscard]]
 		auto IsRunning() const -> bool
 		{
 			return m_thread.GetHandle() != nullptr;
 		}
 
+		[[nodiscard]]
 		auto GetExitCode() const -> Win32::DWORD
 		{
 			return m_thread.GetExitCode();

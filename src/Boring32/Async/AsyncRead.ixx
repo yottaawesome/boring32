@@ -61,6 +61,7 @@ export namespace Boring32::Async
 			}
 		}
 
+		[[nodiscard]]
 		auto GetData(this auto&& self) noexcept -> decltype(auto)
 		{
 			return std::forward_like<decltype(self)>(Data);
@@ -87,6 +88,5 @@ export namespace Boring32::Async
 		Win32::HANDLE Pipe = nullptr;
 		Win32::DWORD BytesToRead = 0;
 	};
-	static_assert(not std::movable<AsyncRead>);
-	static_assert(not std::copyable<AsyncRead>);
+	static_assert(not std::movable<AsyncRead> and not std::copyable<AsyncRead>);
 }
