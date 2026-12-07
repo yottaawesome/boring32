@@ -9,7 +9,7 @@ export namespace Util
 		static_assert(N > 0, "CircularBuffer capacity must be greater than zero.");
 
 		// Once full, adding a value replaces the oldest entry.
-		auto Add(const T& value) -> void
+		constexpr auto Add(const T& value) -> void
 		{
 			if (IsFull())
 			{
@@ -23,7 +23,8 @@ export namespace Util
 			}
 		}
 
-		auto PopFront() -> std::optional<T>
+		[[nodiscard]]
+		constexpr auto PopFront() -> std::optional<T>
 		{
 			if (m_size == 0)
 				return std::nullopt;
@@ -35,7 +36,8 @@ export namespace Util
 			return value;
 		}
 
-		auto PopBack() -> std::optional<T>
+		[[nodiscard]]
+		constexpr auto PopBack() -> std::optional<T>
 		{
 			if (m_size == 0)
 				return std::nullopt;
@@ -47,12 +49,14 @@ export namespace Util
 			return value;
 		}
 
-		auto IsFull() const noexcept -> bool
+		[[nodiscard]]
+		constexpr auto IsFull() const noexcept -> bool
 		{
 			return m_size == N;
 		}
 
-		auto GetAll() const -> std::vector<T>
+		[[nodiscard]]
+		constexpr auto GetAll() const -> std::vector<T>
 		{
 			auto result = std::vector<T>{};
 			result.reserve(m_size);
@@ -61,7 +65,7 @@ export namespace Util
 			return result;
 		}
 
-		auto Clear() noexcept -> void
+		constexpr auto Clear() noexcept -> void
 		{
 			for (std::size_t i = 0; i < m_size; ++i)
 				m_data[GetIndex(i)].reset();
@@ -70,7 +74,8 @@ export namespace Util
 		}
 
 	private:
-		auto GetIndex(std::size_t offset) const noexcept -> std::size_t
+		[[nodiscard]]
+		constexpr auto GetIndex(std::size_t offset) const noexcept -> std::size_t
 		{
 			return (m_front + offset) % N;
 		}
@@ -79,4 +84,41 @@ export namespace Util
 		std::size_t m_front = 0;
 		std::size_t m_size = 0;
 	};
+}
+
+namespace
+{
+	static_assert(
+		[] consteval -> bool
+		{
+			auto buffer = Util::CircularBuffer<int, 3>{};
+			buffer.Add(1);
+			buffer.Add(2);
+			buffer.Add(3);
+			if (not buffer.IsFull())
+				throw "Buffer should be full";
+			buffer.Add(4);
+			auto all = buffer.GetAll();
+			if (all.size() != 3)
+				throw "Buffer size should be 3";
+			if (all[0] != 2 || all[1] != 3 || all[2] != 4)
+				throw "Buffer contents are incorrect";
+			auto dummy = buffer.PopFront();
+			all = buffer.GetAll();
+			if (all.size() != 2)
+				throw "Buffer size should be 2 after PopFront";
+			if (all[0] != 3 || all[1] != 4)
+				throw "Buffer contents are incorrect after PopFront";
+			auto dummy2 = buffer.PopBack();
+			all = buffer.GetAll();
+			if (all.size() != 1)
+				throw "Buffer size should be 1 after PopBack";
+			if (all[0] != 3)
+				throw "Buffer contents are incorrect after PopBack";
+			buffer.Clear();
+			if (not buffer.GetAll().empty())
+				throw "Buffer should be empty after Clear";
+			return true;
+		}(), "CircularBuffer static tests failed"
+	);
 }

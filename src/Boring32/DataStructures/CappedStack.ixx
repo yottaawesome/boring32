@@ -160,80 +160,80 @@ export namespace Boring32::DataStructures
 }
 
 static_assert(
-	[]() consteval 
+	[] consteval -> bool
 	{
 		using TestStack = Boring32::DataStructures::CappedStack<int, std::vector<int>>;
 		{
 			// Test constructor
-			TestStack stack(5, false);
+			auto stack = TestStack{ 5, false };
 			if (stack.GetMaxSize() != 5)
-				throw std::runtime_error("GetMaxSize() expected to be 5");
+				throw "GetMaxSize() expected to be 5";
 			if (stack.AddsUniqueOnly())
-				throw std::runtime_error("AddsUniqueOnly expected to be true.");
+				throw "AddsUniqueOnly() expected to be true.";
 		}
 
 		// Test assign push
 		{
-			TestStack stack(5, false);
+			auto stack = TestStack{ 5, false };
 			for (int i = 0; i < 5; i++)
 				stack = i;
 			if (stack.GetMaxSize() != 5)
-				throw std::runtime_error("GetMaxSize() expected to be 5");
+				throw "GetMaxSize() expected to be 5";
 			for (int i = 0; i < 5; i++)
 				if (stack[i] != i)
-					throw std::runtime_error("Stack value did not match expected value.");
+					throw "Stack value did not match expected value.";
 		}
 
 		// Test assign unique push
 		{
-			TestStack stack(5, true);
+			auto stack = TestStack{ 5, true };
 			for (int i = 0; i < 5; i++)
 				stack = 1;
 			if (stack.GetSize() != 1)
-				throw std::runtime_error("Stack size did not match expected value.");
+				throw "Stack size did not match expected value.";
 			if (stack[0] != 1)
-				throw std::runtime_error("Stack value [0] did not match expected value.");
+				throw "Stack value [0] did not match expected value.";
 		}
 
 		// Test assign pop
 		{
-			TestStack stack(5, true);
+			auto stack = TestStack{ 5, true };
 			for (int i = 0; i < 5; i++)
 				stack = i;
 			if (stack.Pop() != 4)
-				throw std::runtime_error("Pop() returned unexpected value");
+				throw "Pop() returned unexpected value";
 			if (stack.GetSize() != 4)
-				throw std::runtime_error("GetSize() returned unexpected value");
+				throw "GetSize() returned unexpected value";
 			for (int i = 0; i < 4; i++)
 				if (stack[i] != i)
-					throw std::runtime_error("stack returned unexpected value.");
+					throw "stack returned unexpected value.";
 		}
 
 		// Test assign pop 2
 		{
-			TestStack stack(5, true);
+			auto stack = TestStack{ 5, true };
 			for (int i = 0; i < 5; i++)
 				stack = i;
 			auto i = std::optional<int>{};
 			if (not (i = stack.TryPop()))
-				throw std::runtime_error("Pop() expected to return true.");
+				throw "Pop() expected to return true.";
 			if (i != 4)
-				throw std::runtime_error("i was epxected to be 4.");
+				throw "i was expected to be 4.";
 			if (stack.GetSize() != 4)
-				throw std::runtime_error("GetSize() was epxected to be 4.");
+				throw "GetSize() was expected to be 4.";
 
 			for (int i = 0; i < 4; i++)
 				if(stack[i] != i)
-					throw std::runtime_error("stack returned an expected value.");
+					throw "stack returned an unexpected value.";
 		}
 
 		// Test assign equality
 		{
-			TestStack stack(5, true);
+			auto stack = TestStack{ 5, true };
 			for (int i = 0; i < 5; i++)
 				stack = i;
 			if (stack != 4)
-				throw std::runtime_error("Expected sstack to be 4.");
+				throw "Expected stack to be 4.";
 		}
 
 		return true;
