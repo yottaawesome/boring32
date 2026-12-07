@@ -10,18 +10,18 @@ namespace DataStructures
 		TEST_METHOD(TestInvalidSizeConstructor)
 		{
 			Assert::ExpectException<Boring32::Error::Boring32Error>(
-				[]()
+				[] -> void
 				{
-					Boring32::DataStructures::CappedStack<int> stack(0, true);
+					auto stack = Boring32::DataStructures::CappedStack<int>{ 0, true };
 				});
 		}
 
 		TEST_METHOD(TestInvalidPop)
 		{
 			Assert::ExpectException<Boring32::Error::Boring32Error>(
-				[]()
+				[] -> void
 				{
-					Boring32::DataStructures::CappedStack<int> stack(5, true);
+					auto stack = Boring32::DataStructures::CappedStack<int>{ 5, true };
 					stack.Pop();
 				});
 		}

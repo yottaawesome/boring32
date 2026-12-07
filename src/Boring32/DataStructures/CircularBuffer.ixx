@@ -1,4 +1,4 @@
-export module Boring32:DataStructures.CappedStack;
+export module Boring32:DataStructures.CircularBuffer;
 import std;
 
 export namespace Util

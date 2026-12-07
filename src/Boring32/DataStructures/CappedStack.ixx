@@ -42,6 +42,7 @@ export namespace Boring32::DataStructures
 				m_stack.erase(m_stack.begin());
 		}
 
+		[[nodiscard]]
 		constexpr auto Pop() -> T
 		{
 			if (m_stack.empty())
@@ -51,12 +52,12 @@ export namespace Boring32::DataStructures
 			return value;
 		}
 
-		constexpr auto Pop(T& value) noexcept -> bool
+		[[nodiscard]]
+		constexpr auto TryPop() noexcept -> std::optional<T>
 		{
 			if (m_stack.empty())
-				return false;
-			value = Pop();
-			return true;
+				return std::nullopt;
+			return Pop();
 		}
 
 		constexpr auto PopLeaveOne() noexcept -> bool
@@ -74,6 +75,7 @@ export namespace Boring32::DataStructures
 			return Pop(value);
 		}
 
+		[[nodiscard]]
 		constexpr auto GetFirst() -> T
 		{
 			if (m_stack.empty())
@@ -81,6 +83,7 @@ export namespace Boring32::DataStructures
 			return m_stack.front();
 		}
 
+		[[nodiscard]]
 		constexpr auto GetCurrent() -> T
 		{
 			if (m_stack.empty())
@@ -88,6 +91,7 @@ export namespace Boring32::DataStructures
 			return m_stack.back();
 		}
 
+		[[nodiscard]]
 		constexpr auto GetFromBack(const size_t backIndex) -> T
 		{
 			if (m_stack.empty())
@@ -97,11 +101,13 @@ export namespace Boring32::DataStructures
 			return m_stack.at(m_stack.size()-1-backIndex);
 		}
 
+		[[nodiscard]]
 		constexpr auto GetContainer() const noexcept -> const TContainer&
 		{
 			return m_stack;
 		}
 
+		[[nodiscard]]
 		constexpr auto operator==(const T val) const -> bool
 		{
 			if (m_stack.empty())
@@ -114,6 +120,7 @@ export namespace Boring32::DataStructures
 			return Push(val);
 		}
 
+		[[nodiscard]]
 		constexpr auto operator[](const size_t index) const -> T
 		{
 			if (m_stack.empty())
@@ -121,21 +128,25 @@ export namespace Boring32::DataStructures
 			return m_stack[index];
 		}
 
+		[[nodiscard]]
 		constexpr auto GetMaxSize() const noexcept -> size_t
 		{
 			return m_maxSize;
 		}
 
+		[[nodiscard]]
 		constexpr auto GetSize() const noexcept -> size_t
 		{
 			return m_stack.size();
 		}
 
+		[[nodiscard]]
 		constexpr auto IsEmpty() const noexcept -> bool
 		{
 			return m_stack.empty();
 		}
 
+		[[nodiscard]]
 		constexpr auto AddsUniqueOnly() const noexcept -> bool
 		{
 			return m_uniqueOnly;
@@ -203,8 +214,8 @@ static_assert(
 			TestStack stack(5, true);
 			for (int i = 0; i < 5; i++)
 				stack = i;
-			int i = -1;
-			if (not stack.Pop(i))
+			auto i = std::optional<int>{};
+			if (not (i = stack.TryPop()))
 				throw std::runtime_error("Pop() expected to return true.");
 			if (i != 4)
 				throw std::runtime_error("i was epxected to be 4.");
