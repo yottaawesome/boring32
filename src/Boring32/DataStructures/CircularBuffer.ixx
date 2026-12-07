@@ -1,7 +1,7 @@
 export module Boring32:DataStructures.CircularBuffer;
 import std;
 
-export namespace Util
+export namespace Boring32::DataStructures
 {
 	template<typename T, unsigned N>
 	struct CircularBuffer
@@ -91,7 +91,7 @@ namespace
 	static_assert(
 		[] consteval -> bool
 		{
-			auto buffer = Util::CircularBuffer<int, 3>{};
+			auto buffer = Boring32::DataStructures::CircularBuffer<int, 3>{};
 			buffer.Add(1);
 			buffer.Add(2);
 			buffer.Add(3);
