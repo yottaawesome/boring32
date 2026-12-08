@@ -317,6 +317,10 @@
     <ClCompile Include="Clipboard\Clipboard.ixx" />
     <ClCompile Include="Clipboard\Operation.ixx" />
     <ClCompile Include="DataStructures\CircularBuffer.ixx" />
+    <ClCompile Include="DataStructures\Overload.ixx" />
+    <ClCompile Include="DataStructures\StaticTester.ixx" />
+    <ClCompile Include="DataStructures\StaticTypeSequence.ixx" />
+    <ClCompile Include="DataStructures\TupledTypeSequence.ixx" />
     <ClCompile Include="Memory\TypedGlobalLock.ixx" />
     <ClCompile Include="Strings\Functions.ixx" />
     <ClCompile Include="UI\Common.ixx" />

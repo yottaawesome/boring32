@@ -236,6 +236,10 @@
     <ClCompile Include="Strings\Functions.ixx" />
     <ClCompile Include="Async\AsyncRead.ixx" />
     <ClCompile Include="DataStructures\CircularBuffer.ixx" />
+    <ClCompile Include="DataStructures\TupledTypeSequence.ixx" />
+    <ClCompile Include="DataStructures\Overload.ixx" />
+    <ClCompile Include="DataStructures\StaticTypeSequence.ixx" />
+    <ClCompile Include="DataStructures\StaticTester.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Win32\framework.h">
