@@ -125,5 +125,5 @@ namespace
 				throw "Expected TypeSequence to have size of 3";
 			return true;
 		}
-		}, "TypeSequence static assertion tests failed");
+	}, "TypeSequence static assertion tests failed");
 }
