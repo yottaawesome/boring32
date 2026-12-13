@@ -168,9 +168,6 @@
     <ClCompile Include="Async\Waitable.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Strings\FixedString.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="WinHttp\HttpWebClient.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

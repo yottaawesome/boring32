@@ -37,3 +37,4 @@ export import :Concepts;
 export import :UI;
 export import :DirectX;
 export import :Clipboard;
+export import :StaticTest;

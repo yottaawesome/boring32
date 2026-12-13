@@ -1,6 +1,7 @@
 export module Boring32:Strings.FixedString;
 import std;
 import :Concepts;
+import :StaticTest;
 
 export namespace Boring32::Strings
 {
@@ -30,64 +31,64 @@ export namespace Boring32::Strings
 		// There's a consteval bug in the compiler.
 		// See https://developercommunity.visualstudio.com/t/consteval-function-unexpectedly-returns/10501040
 		[[nodiscard]]
-		constexpr operator const TChar*(this const FixedString& self) noexcept
+		constexpr operator const TChar*() const noexcept
 		{
-			return self.Buffer;
+			return Buffer;
 		}
 
 		[[nodiscard]]
-		constexpr auto ToView(this const FixedString& self) noexcept -> View
+		constexpr auto ToView() const noexcept -> View
 		{
-			return { self.Buffer };
+			return { Buffer };
 		}
 
 		[[nodiscard]]
-		constexpr operator View(this const FixedString& self) noexcept
+		constexpr operator View() const noexcept
 		{
-			return { self.Buffer };
+			return { Buffer };
 		}
 
 		[[nodiscard]]
-		constexpr auto ToString(this const FixedString& self) noexcept -> String
+		constexpr auto ToString() const noexcept -> String
 		{
-			return { self.Buffer };
+			return { Buffer };
 		}
 
 		template<size_t M>
 		[[nodiscard]]
-		constexpr auto operator==(this const FixedString&, const TChar(&str)[M]) noexcept -> bool
+		constexpr auto operator==(const TChar(&str)[M]) const noexcept -> bool
 		{
 			return false;
 		}
 
 		[[nodiscard]]
-		constexpr auto operator==(this const FixedString& self, const TChar(&str)[N]) noexcept -> bool
+		constexpr auto operator==(const TChar(&str)[N]) const noexcept -> bool
 		{
-			return std::equal(str, str + N, self.Buffer);
+			return std::equal(str, str + N, Buffer);
 		}
 
 		[[nodiscard]]
-		constexpr auto operator==(this const FixedString& self, const FixedString<TChar, N> str) noexcept -> bool
+		constexpr auto operator==(const FixedString<TChar, N> str) const noexcept -> bool
 		{
-			return std::equal(str.Buffer, str.Buffer + N, self.Buffer);
+			return std::equal(str.Buffer, str.Buffer + N, Buffer);
 		}
 
 		[[nodiscard]]
-		constexpr auto Size(this const FixedString& self) noexcept -> size_t { return N-1; }
+		constexpr auto size() const noexcept -> size_t { return N-1; }
 
 		template<ValidCharType TChar, std::size_t N2>
 		[[nodiscard]]
-		constexpr auto operator==(this const FixedString& self, const FixedString<TChar, N2> s) -> bool
+		constexpr auto operator==(const FixedString<TChar, N2> s) const noexcept -> bool
 		{
 			return false;
 		}
 
 		template<std::size_t N2>
 		[[nodiscard]]
-		constexpr auto operator+(this const FixedString& self, const FixedString<TChar, N2>& str) -> FixedString<TChar, N + N2 - 1>
+		constexpr auto operator+(const FixedString<TChar, N2>& str) -> FixedString<TChar, N + N2 - 1>
 		{
 			TChar newchar[N + N2 - 1]{};
-			std::copy_n(self.Buffer, N - 1, newchar);
+			std::copy_n(Buffer, N - 1, newchar);
 			std::copy_n(str.Buffer, N2, newchar + N - 1);
 			return newchar;
 		}
@@ -96,33 +97,33 @@ export namespace Boring32::Strings
 		{
 			const CharType* Buffer = nullptr;
 			int Position = 0;
-			constexpr auto operator++(this Iterator& self) noexcept -> Iterator& 
+			constexpr auto operator++(this auto&& self) noexcept -> decltype(self)
 			{ 
-				Position++;
+				self.Position++;
 				return self; 
 			}
 			[[nodiscard]]
-			constexpr auto operator*(this const Iterator& self) noexcept -> CharType
+			constexpr auto operator*() const noexcept -> CharType
 			{ 
-				return self.Buffer[Position]; 
+				return Buffer[Position]; 
 			}
 			[[nodiscard]]
-			constexpr auto operator!=(this const Iterator& self, const Iterator& other) noexcept -> bool 
+			constexpr auto operator!=(const Iterator& other) const noexcept -> bool 
 			{ 
-				return self.Position != other.Position; 
+				return Position != other.Position; 
 			}
 		};
 
 		[[nodiscard]]
-		constexpr auto begin(this const FixedString& self) noexcept -> Iterator 
+		constexpr auto begin() const noexcept -> Iterator 
 		{ 
-			return Iterator{self.Buffer, 0}; 
+			return Iterator{Buffer, 0}; 
 		}
 		
 		[[nodiscard]]
-		constexpr auto end(this const FixedString& self) noexcept -> Iterator 
+		constexpr auto end() const noexcept -> Iterator 
 		{ 
-			return Iterator{self.Buffer, N - 1}; 
+			return Iterator{Buffer, N - 1}; 
 		}
 	};
 	template<size_t N>
@@ -131,12 +132,14 @@ export namespace Boring32::Strings
 	FixedString(wchar_t const (&)[N]) -> FixedString<wchar_t, N>;
 
 	template<ValidCharType TChar, std::size_t s1, std::size_t s2>
+	[[nodiscard]]
 	constexpr auto operator+(FixedString<TChar, s1> fs, const TChar(&str)[s2])
 	{
 		return fs + FixedString<TChar, s2>(str);
 	}
 
 	template<ValidCharType TChar, std::size_t s1, std::size_t s2>
+	[[nodiscard]]
 	constexpr auto operator+(const TChar(&str)[s2], FixedString<TChar, s1> fs)
 	{
 		return FixedString<s2>(str) + fs;
@@ -146,4 +149,51 @@ export namespace Boring32::Strings
 	using FixedStringW = FixedString<wchar_t, N>;
 	template<size_t N>
 	using FixedStringA = FixedString<char, N>;
+}
+
+namespace 
+{
+	using namespace Boring32::Strings;
+
+	static_assert(Boring32::StaticTest::StaticTester{
+		[] -> bool
+		{
+			auto str = FixedString{ "AAA" };
+			if (str.size() != 3)
+				throw "Expected FixedString to have size of 3";
+
+			auto view = str.ToView();
+			if (view.size() != 3)
+				throw "Expected FixedString view to have size of 3";
+
+			auto vstring = str.ToString();
+			if (vstring.size() != 3)
+				throw "Expected FixedString string to have size of 3";
+
+			return true;
+		},
+		[] -> bool
+		{
+			auto strA = FixedString{ "A" };
+			auto strB = FixedString{ "B" };
+			auto strC = strA + strB;
+			if (strC.size() != 2)
+				throw "Expected FixedString to have size of 2";
+			if (strC != "AB")
+				throw "Expected FixedString to be equal to 'AB'";
+
+			return true;
+		},
+		[] -> bool
+		{
+			auto strA = FixedString{ "A" };
+			if (strA != "A")
+				throw "Expected FixedString to be equal to 'A'";
+			if (strA == "B")
+				throw "Expected FixedString to not be equal to 'B'";
+			if (strA == "AB")
+				throw "Expected FixedString to not be equal to 'AB'";
+			return true;
+		}
+	}, "FixedString static tests failed.");
 }

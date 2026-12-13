@@ -1,6 +1,6 @@
 export module Boring32:DataStructures.StaticTypeSequence;
 import std;
-import :DataStructures.StaticTester;
+import :StaticTest;
 
 export namespace Boring32::DataStructures
 {
@@ -54,7 +54,7 @@ namespace
 {
 	using Seq = Boring32::DataStructures::TypeSequence<int, double, char>;
 
-	static_assert(Boring32::DataStructures::StaticTester{
+	static_assert(Boring32::StaticTest::StaticTester{
 		//
 		// Contains() tests
 		[] -> bool

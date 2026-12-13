@@ -22,7 +22,7 @@ namespace DataStructures
 				[] -> void
 				{
 					auto stack = Boring32::DataStructures::CappedStack<int>{ 5, true };
-					stack.Pop();
+					auto dummy = stack.Pop();
 				});
 		}
 	};

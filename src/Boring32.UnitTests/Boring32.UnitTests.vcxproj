@@ -316,7 +316,6 @@
     <ClCompile Include="Security\Token.cpp" />
     <ClCompile Include="Services\Functions.cpp" />
     <ClCompile Include="Services\ServiceControlManager.cpp" />
-    <ClCompile Include="Strings\FixedString.cpp" />
     <ClCompile Include="Strings\Functions.cpp" />
     <ClCompile Include="TaskScheduler\TaskService.cpp" />
     <ClCompile Include="TaskScheduler\TaskFolder.cpp" />

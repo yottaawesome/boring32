@@ -1,7 +1,7 @@
-export module Boring32:DataStructures.StaticTester;
+export module Boring32:StaticTest;
 import std;
 
-export namespace Boring32::DataStructures
+export namespace Boring32::StaticTest
 {
 	template<typename...TFn>
 	struct StaticTester
