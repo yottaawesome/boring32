@@ -3,22 +3,22 @@ import std;
 
 export namespace Boring32::StaticTest
 {
-	template<typename...TFn>
+	// Pass in lambdas that accept no arguments and return a bool, then 
+	// pass this into a static_assert. If any of the lambdas return false 
+	// or throw, the static_assert will fail.
+	template<std::invocable...TFn>
 	struct StaticTester
 	{
 		std::tuple<TFn...> Functions;
-		consteval StaticTester(TFn&&...fn)
+
+		consteval StaticTester(TFn&&...fn) noexcept
 			: Functions(std::forward<decltype(fn)>(fn)...)
 		{}
 
 		[[nodiscard]]
 		consteval operator bool() const noexcept
 		{
-			return (
-				[this]<std::size_t...Is>(std::index_sequence<Is...>)
-			{
-				return ((std::get<Is>(Functions)() and ...));
-			}(std::index_sequence_for<TFn...>{}));
+			return (std::invoke(std::get<TFn>(Functions)) and ...);
 		}
 	};
 }
