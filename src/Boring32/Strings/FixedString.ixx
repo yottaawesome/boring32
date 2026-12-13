@@ -156,6 +156,7 @@ namespace
 	using namespace Boring32::Strings;
 
 	static_assert(Boring32::StaticTest::StaticTester{
+		// Basic FixedString tests
 		[] -> bool
 		{
 			auto fStr = FixedString{ "AAA" };
@@ -178,6 +179,7 @@ namespace
 
 			return true;
 		},
+		// Operator+ and equality tests
 		[] -> bool
 		{
 			auto a = FixedString{ "A" };
@@ -190,6 +192,7 @@ namespace
 
 			return true;
 		},
+		// Iterator tests
 		[] -> bool
 		{
 			auto fStr = FixedString{ "Hello, World!" };
