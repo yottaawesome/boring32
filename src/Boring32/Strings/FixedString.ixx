@@ -189,6 +189,17 @@ namespace
 				throw "Expected FixedString to be equal to 'AB'";
 
 			return true;
+		},
+		[] -> bool
+		{
+			auto fStr = FixedString{ "Hello, World!" };
+			auto str = std::string{};
+			for (auto c : fStr)
+				str += c;
+			if (str != "Hello, World!")
+				throw "Expected FixedString to be equal to 'Hello, World!'";
+
+			return true;
 		}
 	}, "FixedString static tests failed.");
 }
