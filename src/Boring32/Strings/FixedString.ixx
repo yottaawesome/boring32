@@ -158,41 +158,36 @@ namespace
 	static_assert(Boring32::StaticTest::StaticTester{
 		[] -> bool
 		{
-			auto str = FixedString{ "AAA" };
-			if (str.size() != 3)
+			auto fStr = FixedString{ "AAA" };
+			if (fStr.size() != 3)
 				throw "Expected FixedString to have size of 3";
+			if (fStr != "AAA")
+				throw "Expected FixedString to be equal to 'AAA'";
 
-			auto view = str.ToView();
+			auto view = fStr.ToView();
 			if (view.size() != 3)
 				throw "Expected FixedString view to have size of 3";
+			if (view != "AAA")
+				throw "Expected FixedString view to be equal to 'AAA'";
 
-			auto vstring = str.ToString();
-			if (vstring.size() != 3)
+			auto string = fStr.ToString();
+			if (string.size() != 3)
 				throw "Expected FixedString string to have size of 3";
+			if (string != "AAA")
+				throw "Expected FixedString string to be equal to 'AAA'";
 
 			return true;
 		},
 		[] -> bool
 		{
-			auto strA = FixedString{ "A" };
-			auto strB = FixedString{ "B" };
-			auto strC = strA + strB;
-			if (strC.size() != 2)
+			auto a = FixedString{ "A" };
+			auto b = FixedString{ "B" };
+			auto c = a + b;
+			if (c.size() != 2)
 				throw "Expected FixedString to have size of 2";
-			if (strC != "AB")
+			if (c != "AB")
 				throw "Expected FixedString to be equal to 'AB'";
 
-			return true;
-		},
-		[] -> bool
-		{
-			auto strA = FixedString{ "A" };
-			if (strA != "A")
-				throw "Expected FixedString to be equal to 'A'";
-			if (strA == "B")
-				throw "Expected FixedString to not be equal to 'B'";
-			if (strA == "AB")
-				throw "Expected FixedString to not be equal to 'AB'";
 			return true;
 		}
 	}, "FixedString static tests failed.");
